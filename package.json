@@ -1,0 +1,320 @@
+{
+  "name": "zovo-android-manifest-gradle-viewer",
+  "displayName": "Android Manifest & SDK Viewer",
+  "description": "Inspect AndroidManifest.xml, proguard-rules.pro, gradle.properties and network_security_config.xml offline in VS Code: permissions, exported components, SDK targets and security audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/android-manifest-gradle-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/android-manifest-gradle-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/android-manifest-gradle-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "android",
+    "androidmanifest",
+    "proguard",
+    "gradle",
+    "sdk",
+    "permissions",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-droidview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-droidview.viewer",
+        "displayName": "Android Manifest & SDK Viewer",
+        "selector": [
+          {
+            "filenamePattern": "AndroidManifest.xml"
+          },
+          {
+            "filenamePattern": "proguard-rules.pro"
+          },
+          {
+            "filenamePattern": "gradle.properties"
+          },
+          {
+            "filenamePattern": "network_security_config.xml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDroidview.openWith",
+        "title": "Open in Android Manifest & SDK Viewer",
+        "category": "Android Manifest & SDK Viewer",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "zovoDroidview.openSample",
+        "title": "Open the Sample AndroidManifest.xml",
+        "category": "Android Manifest & SDK Viewer"
+      },
+      {
+        "command": "zovoDroidview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Android Manifest & SDK Viewer"
+      },
+      {
+        "command": "zovoDroidview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Android Manifest & SDK Viewer"
+      },
+      {
+        "command": "zovoDroidview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Android Manifest & SDK Viewer"
+      },
+      {
+        "command": "zovoDroidview.auditAndroidConfig",
+        "title": "Audit Android security (Pro, 1 free try)",
+        "category": "Android Manifest & SDK Viewer"
+      },
+      {
+        "command": "zovoDroidview.diffAndroidConfigs",
+        "title": "Compare two Android configs (Pro, 1 free try)",
+        "category": "Android Manifest & SDK Viewer"
+      },
+      {
+        "command": "zovoDroidview.exportAndroidInventory",
+        "title": "Export Android config inventory (Pro, 1 free try)",
+        "category": "Android Manifest & SDK Viewer"
+      },
+      {
+        "command": "zovoDroidview.zovoPro.auditAndroidConfig",
+        "title": "Zovo Pro: Audit Android security"
+      },
+      {
+        "command": "zovoDroidview.zovoPro.diffAndroidConfigs",
+        "title": "Zovo Pro: Compare two Android configs"
+      },
+      {
+        "command": "zovoDroidview.zovoPro.exportAndroidInventory",
+        "title": "Zovo Pro: Export Android config inventory"
+      },
+      {
+        "command": "zovoDroidview.zovoTitle.auditAndroidConfig",
+        "title": "Zovo Pro: Audit Android security"
+      },
+      {
+        "command": "zovoDroidview.zovoTitle.diffAndroidConfigs",
+        "title": "Zovo Pro: Compare two Android configs"
+      },
+      {
+        "command": "zovoDroidview.zovoTitle.exportAndroidInventory",
+        "title": "Zovo Pro: Export Android config inventory"
+      },
+      {
+        "command": "zovoDroidview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDroidview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDroidview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDroidview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDroidview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDroidview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDroidview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDroidview.zovoTitle.auditAndroidConfig",
+          "when": "activeCustomEditorId == 'zovo-droidview.viewer' && config.zovoDroidview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDroidview.zovoTitle.diffAndroidConfigs",
+          "when": "activeCustomEditorId == 'zovo-droidview.viewer' && config.zovoDroidview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDroidview.zovoTitle.exportAndroidInventory",
+          "when": "activeCustomEditorId == 'zovo-droidview.viewer' && config.zovoDroidview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDroidview.openWith",
+          "when": "resourceFilename =~ /^(AndroidManifest\\.xml|proguard-rules\\.pro|gradle\\.properties|network_security_config\\.xml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDroidview.zovoPro.auditAndroidConfig",
+          "when": "resourceFilename =~ /^(AndroidManifest\\.xml|proguard-rules\\.pro|gradle\\.properties|network_security_config\\.xml)$/i && !explorerResourceIsFolder && config.zovoDroidview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDroidview.zovoPro.diffAndroidConfigs",
+          "when": "resourceFilename =~ /^(AndroidManifest\\.xml|proguard-rules\\.pro|gradle\\.properties|network_security_config\\.xml)$/i && !explorerResourceIsFolder && config.zovoDroidview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDroidview.zovoPro.exportAndroidInventory",
+          "when": "resourceFilename =~ /^(AndroidManifest\\.xml|proguard-rules\\.pro|gradle\\.properties|network_security_config\\.xml)$/i && !explorerResourceIsFolder && config.zovoDroidview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoDroidview.auditAndroidConfig",
+          "when": "config.zovoDroidview.showProTools"
+        },
+        {
+          "command": "zovoDroidview.diffAndroidConfigs",
+          "when": "config.zovoDroidview.showProTools"
+        },
+        {
+          "command": "zovoDroidview.exportAndroidInventory",
+          "when": "config.zovoDroidview.showProTools"
+        },
+        {
+          "command": "zovoDroidview.zovoPro.auditAndroidConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoDroidview.zovoPro.diffAndroidConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoDroidview.zovoPro.exportAndroidInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoDroidview.zovoTitle.auditAndroidConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoDroidview.zovoTitle.diffAndroidConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoDroidview.zovoTitle.exportAndroidInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Android Manifest & SDK Viewer",
+      "properties": {
+        "zovoDroidview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Android manifest and config files up to this size open in Android Manifest & SDK Viewer."
+        },
+        "zovoDroidview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed permissions, components, intent filters, ProGuard rules and findings shown on one page."
+        },
+        "zovoDroidview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDroidview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Android manifest or config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDroidview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.droidview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDroidview.start",
+        "title": "Get started with Android Manifest & SDK Viewer",
+        "description": "Inspect AndroidManifest.xml, proguard-rules.pro, gradle.properties and network_security_config.xml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an Android manifest or config file",
+            "description": "Click any AndroidManifest.xml, proguard-rules.pro, gradle.properties or network_security_config.xml file in the Explorer, or run Open in Android Manifest & SDK Viewer.\n[Open the sample AndroidManifest.xml](command:zovoDroidview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An AndroidManifest.xml open in the viewer showing dangerous permissions, exported activities, intent filters and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDroidview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
